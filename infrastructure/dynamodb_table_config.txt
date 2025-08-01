@@ -1,0 +1,52 @@
+# 🗃️ DynamoDB Tables Configuration
+
+This project uses **three DynamoDB tables** to store metadata from different types of user submissions.
+
+---
+
+## 📋 Tables
+
+- `SIGNUP_TABLE`
+- `FEEDBACK_TABLE`
+- `HOMEWORK_TABLE`
+
+Each table follows the same key structure and schema for consistency and simplified querying.
+
+---
+
+## 🔑 Key Schema
+
+- **Partition Key**: `Email` (String)  
+  Uniquely identifies each user.
+  
+- **Sort Key**: `SignupTime` (String)  
+  Timestamp of submission or interaction (as a string for lexicographical ordering).
+
+---
+
+## 🧱 Common Attribute Schema
+
+| Attribute      | Type    | Description                                                |
+|----------------|---------|------------------------------------------------------------|
+| `Email`        | String  | User email address (used as partition key)                 |
+| `SignupTime`   | String  | Timestamp of submission (used as sort key, UNIX or ISO)    |
+| `FullName`     | String  | (Optional) User's full name if provided                    |
+| `Action`       | String  | Type of submission: `signup`, `feedback`, or `homework`    |
+| `Details`      | Map     | Additional key-value data for the specific submission type |
+| `SourceIP`     | String  | (Optional) IP address of the requester                     |
+
+> ℹ️ Each Lambda function maps input data into this schema before inserting into its respective table.
+
+---
+
+## ✅ Purpose of Each Table
+
+| Table Name     | Stores Metadata For                |
+|----------------|------------------------------------|
+| `SIGNUP_TABLE` | User registrations / signups       |
+| `FEEDBACK_TABLE` | User feedback entries            |
+| `HOMEWORK_TABLE` | Homework help submissions        |
+
+---
+
+Let me know if you’d like the Terraform code to define these tables with this schema.

@@ -1,0 +1,36 @@
+# 🎯 SNS Topic Setup
+
+## 📌 Topic Name:
+Home-Work-Help-Submission
+
+## 🆔 ARN Format:
+arn:aws:sns:<span style="color:orange">REGION</span>:<span style="color:orange">ACCOUNT_ID</span>:Home-Work-Help-Submission
+
+## 💡 Use Case:
+- Triggered by Lambda **after** successful:
+  - ✅ S3 upload
+  - ✅ DynamoDB entry creation
+- Supports multiple workflows:
+  - 👤 User signup
+  - 📝 Feedback submission
+  - 📚 Homework help request
+- SNS message subject/body customized based on **event type**
+
+## 📋 Event Examples:
+- **Homework Submission**
+  - Triggered after file upload & metadata stored in 🗃 `HOMEWORK_TABLE`
+- **User Signup**
+  - Triggered after saving user data in 👥 `SIGNUP_TABLE`
+- **Feedback Received**
+  - Triggered after feedback saved in 💬 `FEEDBACK_TABLE`
+
+## 📬 Subscription Options:
+- 📧 Email: `notify@physicstutors.org`
+- 📱 SMS or additional Lambda functions (optional)
+
+## 🔐 Permissions:
+- ✅ Only the Lambda function has:
+  ```hcl
+  "Effect": "Allow",
+  "Action": "sns:Publish",
+  "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:Home-Work-Help-Submission"
